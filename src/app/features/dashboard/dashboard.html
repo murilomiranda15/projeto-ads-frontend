@@ -1,0 +1,127 @@
+<div class="container py-4">
+    <h2>Dashboard financeiro</h2>
+    <p class="text-muted">
+        Acompanhe sua situação financeira.
+    </p>
+    <div class="row g-3 mb-4">
+        <div class="col-md-5">
+            <label for="mes" class="form-label">
+                Mês
+            </label>
+            <select
+                id="mes"
+                class="form-select"
+                [value]="mes()"
+                (change)="mes.set(+$any($event.target).value)">
+                @for (nome of meses; track $index) {
+                    <option [value]="$index + 1">
+                        {{ nome }}
+                    </option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label for="ano" class="form-label">
+                Ano
+            </label>
+            <select
+                id="ano"
+                class="form-select"
+                [value]="ano()"
+                (change)="ano.set(+$any($event.target).value)">
+                @for (item of anos; track item) {
+                    <option [value]="item">
+                        {{ item }}
+                    </option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3 d-flex align-items-end">
+            <button
+                class="btn btn-primary w-100"
+                [disabled]="carregando()"
+                (click)="carregar()">
+                Consultar
+            </button>
+        </div>
+    </div>
+    @if (carregando()) {
+        <div class="text-center py-5">
+            <div class="spinner-border"></div>
+        </div>
+    } @else if (erro()) {
+        <div class="alert alert-danger">
+            {{ erro() }}
+        </div>
+    } @else {
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="card indicador receita">
+                    <div class="card-body">
+                        <i class="bi bi-arrow-up-circle"></i>
+                        <p>Total de receitas</p>
+                        <h3>
+                            {{ dados().totalReceitas
+                                | currency:'BRL' }}
+                        </h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card indicador despesa">
+                    <div class="card-body">
+                        <i class="bi bi-arrow-down-circle"></i>
+                        <p>Total de despesas</p>
+                        <h3>
+                            {{ dados().totalDespesas
+                                | currency:'BRL' }}
+                        </h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card indicador saldo">
+                    <div class="card-body">
+                        <i class="bi bi-wallet2"></i>
+                        <p>Saldo</p>
+                        <h3
+                            [class.text-success]="dados().saldo >= 0"
+                            [class.text-danger]="dados().saldo < 0">
+                            {{ dados().saldo | currency:'BRL' }}
+                        </h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5>Comprometimento das receitas</h5>
+                @if (comprometimento() !== null) {
+                    <p>
+                        {{ comprometimento() | number:'1.1-1' }}%
+                        das receitas foram utilizadas.
+                    </p>
+                    <div
+                        class="progress"
+                        role="progressbar"
+                        aria-label="Comprometimento das receitas"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        [attr.aria-valuenow]="percentualBarra()">
+                        <div
+                            class="progress-bar"
+                            [class.bg-success]="dados().saldo >= 0"
+                            [class.bg-danger]="dados().saldo < 0"
+                            [style.width.%]="percentualBarra()">
+                        </div>
+                    </div>
+                } @else {
+                    <p class="text-muted">
+                        Nenhuma receita registrada.
+                        Não foi possível calcular o percentual.
+                    </p>
+                }
+            </div>
+        </div>
+    }
+</div>

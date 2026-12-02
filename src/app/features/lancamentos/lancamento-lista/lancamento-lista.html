@@ -1,23 +1,9 @@
-<app-lancamento-form  
-  [lancamento]="lancamentoSelecionado"
-  (salvou)="aoSalvar()" 
-  (cancelou)="aoCancelar()" />
-
+<app-lancamento-form [lancamento]="lancamentoSelecionado" (salvou)="aoSalvar()" (cancelou)="aoCancelar()"/>
 <h2>Lançamentos financeiros</h2>
-
 @if (carregando()) { <p>Carregando...</p> }
 @if (erro()) { <div class="alert alert-danger">{{ erro() }}</div> }
-
 <table class="table table-striped">
-  <thead>
-    <tr>
-      <th>Descrição</th>
-      <th>Categoria</th>
-      <th>Data</th>
-      <th>Valor</th>
-      <th>Ações</th>
-    </tr>
-  </thead>
+  <thead><tr><th>Descrição</th><th>Categoria</th><th>Data</th><th>Valor</th><th>Ações</th></tr></thead>
   <tbody>
     @for (l of lancamentos(); track l.id) {
       <tr>
@@ -26,11 +12,12 @@
         <td>{{ l.dataLancamento | date:'dd/MM/yyyy':'UTC' }}</td>
         <td>{{ l.valor | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
         <td>
-          <button type="button" class="btn btn-sm btn-outline-primary me-2" (click)="editar(l)">Editar</button>
+          <button type="button" class="btn btn-sm btn-outline-primary me-2"
+            (click)="editar(l)">Editar</button>
+          <button type="button" class="btn btn-sm btn-outline-danger me-2"
+            (click)="excluir(l.id)">Excluir</button>
         </td>
       </tr>
-    } @empty { 
-      <tr><td colspan="5">Nenhum lançamento.</td></tr> 
-    }
+    } @empty { <tr><td colspan="4">Nenhum lançamento.</td></tr> }
   </tbody>
 </table>

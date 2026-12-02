@@ -1,0 +1,162 @@
+<div class="container py-4">
+
+    <div class="card shadow-sm mx-auto"
+         style="max-width: 650px">
+
+        <div class="card-body">
+
+            <h3 class="mb-4">
+
+                {{ id() === null
+                    ? 'Novo usuário'
+                    : 'Editar usuário' }}
+
+            </h3>
+
+            @if (erro()) {
+
+                <div class="alert alert-danger">
+                    {{ erro() }}
+                </div>
+
+            }
+
+            <form
+                [formGroup]="form"
+                (ngSubmit)="salvar()">
+
+                <div class="mb-3">
+
+                    <label for="nome"
+                           class="form-label">
+                        Nome
+                    </label>
+
+                    <input
+                        id="nome"
+                        class="form-control"
+                        formControlName="nome"
+                        [class.is-invalid]="
+                            form.controls.nome.invalid &&
+                            form.controls.nome.touched
+                        ">
+
+                    <div class="invalid-feedback">
+                        Informe o nome.
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label for="email"
+                           class="form-label">
+                        E-mail
+                    </label>
+
+                    <input
+                        id="email"
+                        type="email"
+                        class="form-control"
+                        formControlName="email"
+                        [class.is-invalid]="
+                            form.controls.email.invalid &&
+                            form.controls.email.touched
+                        ">
+
+                    <div class="invalid-feedback">
+                        Informe um e-mail válido.
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label for="senha"
+                           class="form-label">
+                        Senha
+                    </label>
+
+                    <input
+                        id="senha"
+                        type="password"
+                        autocomplete="new-password"
+                        class="form-control"
+                        formControlName="senha"
+                        [class.is-invalid]="
+                            form.controls.senha.invalid &&
+                            form.controls.senha.touched
+                        ">
+
+                    <div class="invalid-feedback">
+                        Informe pelo menos 8 caracteres.
+                    </div>
+
+                    @if (id() !== null) {
+
+                        <div class="form-text">
+                            Deixe em branco para manter
+                            a senha atual.
+                        </div>
+
+                    }
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label for="perfil"
+                           class="form-label">
+                        Perfil
+                    </label>
+
+                    <select
+                        id="perfil"
+                        class="form-select"
+                        formControlName="perfil">
+
+                        <option value="ADMIN">
+                            Administrador
+                        </option>
+
+                        <option value="OPERADOR">
+                            Operador
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="d-flex justify-content-end gap-2">
+
+                    <a routerLink="/usuarios"
+                       class="btn btn-secondary">
+
+                        Cancelar
+
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                        [disabled]="
+                            salvando() ||
+                            carregando() ||
+                            form.disabled
+                        ">
+
+                        {{ salvando()
+                            ? 'Salvando...'
+                            : 'Salvar' }}
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

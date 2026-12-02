@@ -19,6 +19,11 @@ export class LancamentoForm implements OnInit {
   categorias = signal<Categoria[]>([]);
   erro = signal('');
   salvando = signal(false);
+  categoriasAtivas = computed(() =>
+    this.categorias().filter(
+        categoria => categoria.ativa
+    )
+  );
  
   formulario = new FormGroup({
     descricao: new FormControl('', {nonNullable: true,

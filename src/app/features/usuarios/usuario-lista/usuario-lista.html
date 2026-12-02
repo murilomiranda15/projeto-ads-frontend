@@ -1,0 +1,103 @@
+<div class="container py-4">
+    <div class="d-flex justify-content-between mb-4">
+        <h2>Usuários</h2>
+        <a routerLink="/usuarios/novo" class="btn btn-primary">
+            <i class="bi bi-person-plus"></i>
+            Novo usuário
+        </a>
+    </div>
+
+    @if (erro()) {
+        <div class="alert alert-danger">
+            {{ erro() }}
+        </div>
+    }
+
+    <input
+        type="search"
+        class="form-control mb-3"
+        placeholder="Pesquisar usuários"
+        aria-label="Pesquisar usuários"
+        [value]="filtro()"
+        (input)="filtro.set($any($event.target).value)">
+
+    @if (carregando()) {
+        <div class="text-center py-4">
+            <div class="spinner-border"></div>
+        </div>
+
+    } @else {
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>E-mail</th>
+                        <th>Perfil</th>
+                        <th>Situação</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (
+                        usuario of usuariosFiltrados();
+                        track usuario.id
+                    ) {
+                        <tr>
+                            <td>{{ usuario.nome }}</td>
+                            <td>{{ usuario.email }}</td>
+                            <td>{{ usuario.perfil }}</td>
+                            <td>
+                                <span
+                                    class="badge"
+                                    [class.text-bg-success]="usuario.ativo"
+                                    [class.text-bg-secondary]="!usuario.ativo">
+                                    {{ usuario.ativo
+                                        ? 'Ativo'
+                                        : 'Inativo' }}
+                                </span>
+                            </td>
+                            <td class="text-nowrap">
+                                <a
+                                    class="btn btn-outline-primary btn-sm me-2"
+                                    [routerLink]="[
+                                        '/usuarios',
+                                        usuario.id,
+                                        'editar'
+                                    ]"
+                                    title="Editar"
+                                    aria-label="Editar usuário">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+
+                                <button
+                                    class="btn btn-outline-secondary btn-sm"
+                                    (click)="alterarSituacao(usuario)"
+                                    [title]="usuario.ativo
+                                        ? 'Desativar'
+                                        : 'Ativar'"
+                                    [attr.aria-label]="usuario.ativo
+                                        ? 'Desativar usuário'
+                                        : 'Ativar usuário'">
+                                    <i
+                                        class="bi"
+                                        [class.bi-person-dash]="usuario.ativo"
+                                        [class.bi-person-check]="!usuario.ativo">
+                                    </i>
+                                </button>
+                            </td>
+                        </tr>
+                    } @empty {
+                        <tr>
+                            <td colspan="5" class="text-center">
+                                Nenhum usuário encontrado.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+</div>

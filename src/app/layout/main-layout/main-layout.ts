@@ -9,7 +9,7 @@ import { AuthService } from '../../core/services/auth.service';
   templateUrl: './main-layout.html',
 })
 export class MainLayout {
-  protected auth = inject(AuthService);
+  readonly auth = inject(AuthService);
   private router = inject(Router);
 
   sair() {

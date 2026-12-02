@@ -22,7 +22,7 @@
     <label class="form-label">Categoria</label>
     <select class="form-select" formControlName="categoriaId">
       <option [ngValue]="null">Selecione</option>
-      @for (c of categoriasDisponiveis(); track c.id) {
+      @for (c of categoriasAtivas(); track c.id) {
         <option [ngValue]="c.id">{{ c.descricao }} ({{ c.tipo }})</option>
       }
     </select>

@@ -20,4 +20,8 @@ export class LancamentoService {
   buscarPorId(id: number) {
     return this.http.get<LancamentoResponse>(`${this.baseUrl}/${id}`);
   }
+  excluir(id: number) {
+    return this.http.delete<LancamentoResponse>(`${this.baseUrl}/${id}`);
+  }
 }
+
