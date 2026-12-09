@@ -97,6 +97,6 @@ describe('UsuarioService', () => {
             statusText: 'Conflict'
         }
     );
-    expect(status).toBe(200);
+    expect(status).toBe(409);
   });
 });
